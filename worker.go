@@ -17,7 +17,7 @@ func newWorker(p *Pool) *worker {
 	return w
 }
 func (w *worker) run(task Task) {
-	w.lastActiveAt = time.Now()
+
 	if task != nil {
 		w.runTask(task)
 	}
@@ -76,6 +76,7 @@ loop:
 			default:
 				// w is being parked in idleWorks; do NOT also put it in
 				// workerPool.sync.Pool — see the note at the top of run().
+				w.lastActiveAt = time.Now()
 				w.pool.addToIdle(w)
 				w.pool.addRunningWorkersNum(-1)
 				w.pool.lock.Unlock()
